@@ -1,46 +1,39 @@
 import React from 'react';
 import Link from 'next/link';
-import { Heart } from 'lucide-react';
 import { NAV_LINKS, SITE_CONFIG } from '@/data/portfolio';
 import { SocialLinksRow } from './SocialIcons';
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.08] bg-[#07080c]/90">
-      <div
-        aria-hidden="true"
-        className="h-px w-full bg-gradient-to-r from-transparent via-[#00f5ff]/50 to-transparent"
-      />
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row">
-        <div className="flex flex-col items-center gap-1 md:items-start">
-          <Link href="/" className="title-gradient text-xl font-black tracking-wide">
-            {SITE_CONFIG.brand}
-          </Link>
-          <p className="text-xs text-zinc-500">
-            {SITE_CONFIG.headline}
+    <footer className="border-t border-[#30363d] bg-[#0d1117]">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="font-mono text-sm font-bold text-[#e6edf3]">
+            amrit@raj:<span className="text-[#7aa2f7]">~</span>
+            <span className="text-[#00c853]">$</span>
+            <span className="ml-2 font-normal text-[#8b949e]">exit</span>
+          </p>
+          <p className="mt-2 text-sm text-[#8b949e]">
+            © 2026 {SITE_CONFIG.name} · {SITE_CONFIG.location}
           </p>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-xs font-medium text-zinc-400 transition-colors hover:text-[#00f5ff]"
-            >
-              {link.name}
-            </Link>
-          ))}
+        <nav aria-label="Footer navigation">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="font-mono text-sm text-[#a8b3bf] transition-colors hover:text-[#39d353]"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="flex flex-col items-center gap-3 md:items-end">
-          <SocialLinksRow size="sm" />
-          <p className="flex items-center gap-1.5 text-xs text-zinc-500">
-            <span>Built with</span>
-            <Heart className="h-3.5 w-3.5 fill-red-500 text-red-500" aria-hidden="true" />
-            <span>by {SITE_CONFIG.name} · © 2026</span>
-          </p>
-        </div>
+        <SocialLinksRow size="sm" />
       </div>
     </footer>
   );

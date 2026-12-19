@@ -23,7 +23,7 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
     <section id="certificates" className="relative overflow-hidden py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 -left-24 h-[420px] w-[420px] rounded-full bg-[#00f5ff] opacity-[0.05] blur-[130px]"
+        className="pointer-events-none absolute top-0 -left-24 h-[420px] w-[420px] rounded-full bg-[#3fb950] opacity-[0.05] blur-[130px]"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
@@ -48,7 +48,7 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
             className={`inline-flex items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-semibold transition ${
               activeTab === 'hackathons'
                 ? 'border-amber-400/70 bg-amber-400/15 text-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.2)]'
-                : 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white'
+                : 'border-white/10 bg-white/[0.03] text-[#a8b3bf] hover:border-white/25 hover:text-white'
             }`}
           >
             <Trophy className="h-4 w-4" aria-hidden="true" />
@@ -62,8 +62,8 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
             onClick={() => setActiveTab('skills')}
             className={`inline-flex items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-semibold transition ${
               activeTab === 'skills'
-                ? 'border-[#00f5ff]/70 bg-[#00f5ff]/15 text-[#00f5ff] shadow-[0_0_20px_rgba(0,245,255,0.2)]'
-                : 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white'
+                ? 'border-[#3fb950]/70 bg-[#3fb950]/15 text-[#3fb950] shadow-[0_0_20px_rgba(0,245,255,0.2)]'
+                : 'border-white/10 bg-white/[0.03] text-[#a8b3bf] hover:border-white/25 hover:text-white'
             }`}
           >
             <Award className="h-4 w-4" aria-hidden="true" />
@@ -119,10 +119,10 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
                   <h3 className="text-base font-bold text-white leading-snug">
                     {cert.title}
                   </h3>
-                  <p className="text-xs font-semibold text-zinc-300">{cert.issuer}</p>
-                  <p className="font-mono text-xs text-zinc-500">{cert.date}</p>
+                  <p className="text-xs font-semibold text-[#c9d1d9]">{cert.issuer}</p>
+                  <p className="font-mono text-xs text-[#8b949e]">{cert.date}</p>
 
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-[#a8b3bf]">
                     <strong className="text-zinc-200">Impact:</strong> {cert.solution}
                   </p>
 
@@ -139,7 +139,7 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
                     ) : (
-                      <span className="text-xs text-zinc-500">IEEE Event</span>
+                      <span className="text-xs text-[#8b949e]">IEEE Event</span>
                     )}
 
                     <button
@@ -200,15 +200,15 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
                   </div>
 
                   <h3 className="text-base font-bold text-white">{cert.title}</h3>
-                  <p className="text-xs font-semibold text-zinc-300">{cert.issuer}</p>
-                  <p className="font-mono text-xs text-zinc-500">{cert.date}</p>
+                  <p className="text-xs font-semibold text-[#c9d1d9]">{cert.issuer}</p>
+                  <p className="font-mono text-xs text-[#8b949e]">{cert.date}</p>
                   {cert.credentialId && (
-                    <p className="font-mono text-[11px] text-zinc-500">
+                    <p className="font-mono text-[11px] text-[#8b949e]">
                       {cert.credentialId}
                     </p>
                   )}
                   {cert.description && (
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                    <p className="mt-1 text-xs leading-relaxed text-[#a8b3bf]">
                       {cert.description}
                     </p>
                   )}
@@ -261,7 +261,7 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
               type="button"
               onClick={() => setSelected(null)}
               aria-label="Close certificate preview"
-              className="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black/70 p-2 text-white transition hover:border-[#00f5ff] hover:text-[#00f5ff]"
+              className="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black/70 p-2 text-white transition hover:border-[#3fb950] hover:text-[#3fb950]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -281,14 +281,14 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
                 <h3 className="text-lg font-bold text-white">
                   {selected.data.title}
                 </h3>
-                <span className="font-mono text-xs text-zinc-400">
+                <span className="font-mono text-xs text-[#a8b3bf]">
                   {selected.data.date}
                 </span>
               </div>
-              <p className="text-sm text-zinc-300">{selected.data.issuer}</p>
+              <p className="text-sm text-[#c9d1d9]">{selected.data.issuer}</p>
 
               {selected.kind === 'hackathon' ? (
-                <div className="space-y-1.5 pt-2 text-xs leading-relaxed text-zinc-400">
+                <div className="space-y-1.5 pt-2 text-xs leading-relaxed text-[#a8b3bf]">
                   <p>
                     <strong className="text-zinc-200">Problem:</strong>{' '}
                     {selected.data.problem}
@@ -304,7 +304,7 @@ export default function CertificatesSection({ headingAs = 'h2' }: { headingAs?: 
                 </div>
               ) : (
                 selected.data.credentialId && (
-                  <p className="font-mono text-xs text-[#00f5ff]">
+                  <p className="font-mono text-xs text-[#3fb950]">
                     {selected.data.credentialId}
                   </p>
                 )

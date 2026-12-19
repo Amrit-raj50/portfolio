@@ -35,11 +35,7 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-0 h-[440px] w-[440px] rounded-full bg-[#7c3aed] opacity-[0.07] blur-[130px]"
-      />
+    <section id="contact" className="relative overflow-hidden py-20">
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeader
@@ -57,7 +53,7 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
                 Let&apos;s build something{' '}
                 <span className="title-gradient">impactful</span>
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#a8b3bf] sm:text-base">
                 Whether you have an engineering opportunity, want to collaborate on a hackathon or open-source project, or just want to connect, feel free to send a message.
               </p>
             </div>
@@ -65,16 +61,16 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
             <div className="space-y-3">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="flex items-center gap-3.5 text-sm text-zinc-300 transition hover:text-[#00f5ff]"
+                className="flex items-center gap-3.5 text-sm text-[#c9d1d9] transition hover:text-[#3fb950]"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00f5ff]/10 text-[#00f5ff]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3fb950]/10 text-[#3fb950]">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>{SITE_CONFIG.email}</span>
               </a>
 
-              <div className="flex items-center gap-3.5 text-sm text-zinc-300">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00f5ff]/10 text-[#00f5ff]">
+              <div className="flex items-center gap-3.5 text-sm text-[#c9d1d9]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3fb950]/10 text-[#3fb950]">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>{SITE_CONFIG.location}</span>
@@ -84,14 +80,14 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
             <SocialLinksRow size="md" />
 
             <div className="glass-card flex items-center gap-4 p-5">
-              <Mail className="h-5 w-5 shrink-0 text-[#00f5ff]" aria-hidden="true" />
+              <Mail className="h-5 w-5 shrink-0 text-[#3fb950]" aria-hidden="true" />
               <div>
-                <div className="text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
+                <div className="text-[11px] font-semibold tracking-wider text-[#8b949e] uppercase">
                   Direct Email
                 </div>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="text-sm font-medium text-white hover:text-[#00f5ff]"
+                  className="text-sm font-medium text-white hover:text-[#3fb950]"
                 >
                   {SITE_CONFIG.email}
                 </a>
@@ -109,7 +105,7 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="from_name"
-                  className="text-xs font-semibold tracking-wider text-zinc-400 uppercase"
+                  className="text-xs font-semibold tracking-wider text-[#a8b3bf] uppercase"
                 >
                   Your Name
                 </label>
@@ -119,14 +115,14 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
                   type="text"
                   required
                   placeholder="Jane Doe"
-                  className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#00f5ff] focus:bg-[#00f5ff]/[0.04] focus:outline-none"
+                  className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#3fb950] focus:bg-[#3fb950]/[0.04] focus:outline-none"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="from_email"
-                  className="text-xs font-semibold tracking-wider text-zinc-400 uppercase"
+                  className="text-xs font-semibold tracking-wider text-[#a8b3bf] uppercase"
                 >
                   Email Address
                 </label>
@@ -136,7 +132,7 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
                   type="email"
                   required
                   placeholder="you@example.com"
-                  className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#00f5ff] focus:bg-[#00f5ff]/[0.04] focus:outline-none"
+                  className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#3fb950] focus:bg-[#3fb950]/[0.04] focus:outline-none"
                 />
               </div>
             </div>
@@ -144,7 +140,7 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="subject"
-                className="text-xs font-semibold tracking-wider text-zinc-400 uppercase"
+                className="text-xs font-semibold tracking-wider text-[#a8b3bf] uppercase"
               >
                 Subject
               </label>
@@ -153,14 +149,14 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
                 name="subject"
                 type="text"
                 placeholder="Internship / Collaboration Inquiry"
-                className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#00f5ff] focus:bg-[#00f5ff]/[0.04] focus:outline-none"
+                className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#3fb950] focus:bg-[#3fb950]/[0.04] focus:outline-none"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="message"
-                className="text-xs font-semibold tracking-wider text-zinc-400 uppercase"
+                className="text-xs font-semibold tracking-wider text-[#a8b3bf] uppercase"
               >
                 Message
               </label>
@@ -170,7 +166,7 @@ export default function ContactSection({ headingAs = 'h2' }: { headingAs?: 'h1' 
                 rows={5}
                 required
                 placeholder="Tell me about your project or opportunity..."
-                className="resize-y rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#00f5ff] focus:bg-[#00f5ff]/[0.04] focus:outline-none"
+                className="resize-y rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#3fb950] focus:bg-[#3fb950]/[0.04] focus:outline-none"
               />
             </div>
 

@@ -47,8 +47,8 @@ export function SocialIconSvg({ label, className = 'w-4 h-4' }: { label: string;
 export function SocialLinksRow({ size = 'md' }: { size?: 'sm' | 'md' }) {
   const btnClass =
     size === 'sm'
-      ? 'w-9 h-9 text-zinc-400 hover:text-[#00f5ff] hover:border-[#00f5ff]/50'
-      : 'w-11 h-11 text-zinc-300 hover:text-[#00f5ff] hover:border-[#00f5ff]/60 hover:scale-110';
+      ? 'w-9 h-9 text-[#a8b3bf] hover:text-[#3fb950] hover:border-[#3fb950]/50'
+      : 'w-11 h-11 text-[#c9d1d9] hover:text-[#3fb950] hover:border-[#3fb950]/60 ';
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -60,7 +60,7 @@ export function SocialLinksRow({ size = 'md' }: { size?: 'sm' | 'md' }) {
           rel="noopener noreferrer"
           aria-label={s.label}
           title={`${s.label} (${s.handle})`}
-          className={`inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] transition-all duration-200 ${btnClass}`}
+          className={`inline-flex items-center justify-center rounded-md border border-[#30363d] bg-[#161b22] transition-all duration-200 ${btnClass}`}
         >
           <SocialIconSvg label={s.label} className={size === 'sm' ? 'w-4 h-4' : 'w-4.5 h-4.5'} />
         </a>

@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Poppins, JetBrains_Mono } from 'next/font/google';
+import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/data/portfolio';
 import { getPersonJsonLd } from '@/lib/seo';
 
-const poppins = Poppins({
-  variable: '--font-poppins',
+const spaceGrotesk = Space_Grotesk({
+  variable: '--font-space-grotesk',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#0a0a0a',
+  themeColor: '#0d1117',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    'Portfolio of Amrit Raj — Full Stack & React Native Engineer and B.E. Computer Engineering student. Explore React, Next.js, FastAPI, React Native apps, WCE Hackathon 2026 Finalist Sanjeevani, SIH 2026 Report_Maro, and merged open-source PRs to git & FOSSASIA.',
+    'Portfolio of Amrit Raj — MERN stack and React Native developer, B.E. Computer Engineering student. Selected work: Shree Ram Hardware, BharatYatra, fieldOps, Tozo and leetCompiler, plus merged open-source PRs to Git and FOSSASIA.',
   keywords: [
     'Amrit Raj',
     'Amrit-raj50',
@@ -49,7 +49,8 @@ export const metadata: Metadata = {
     'Git Developer Pages',
     'WCE Hackathon 2026 Finalist',
     'Sanjeevani AI',
-    'Report_Maro',
+    'Shree Ram Hardware',
+    'BharatYatra',
     'leetCompiler',
     'Tozo',
     'fieldOps',
@@ -73,7 +74,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.role}`,
     description:
-      'React, React Native, FastAPI, Hackathon Finalist & Open-Source Contributor (git, FOSSASIA, GSSoC).',
+      'MERN stack and React Native developer. Hackathon finalist and open-source contributor to Git and FOSSASIA.',
     creator: '@AmritRaj0017',
   },
   robots: {
@@ -99,9 +100,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${jetbrainsMono.variable} h-full dark`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#0a0a0a] text-white antialiased selection:bg-[#00f5ff]/25 selection:text-[#00f5ff]">
+      <body className="min-h-full flex flex-col bg-[#0d1117] text-[#e6edf3] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

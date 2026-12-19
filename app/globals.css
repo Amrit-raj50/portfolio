@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0a0a0a;
-  --bg-2: #0f1117;
-  --card-bg: rgba(255, 255, 255, 0.03);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --cyan: #00f5ff;
-  --cyan-dim: rgba(0, 245, 255, 0.14);
-  --purple: #7c3aed;
-  --purple-dim: rgba(124, 58, 237, 0.14);
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-2: #1a1b26;
+  --border: #30363d;
+  --green: #3fb950;
+  --green-bright: #00c853;
+  --blue: #7aa2f7;
+  --lavender: #bb9af7;
+  --magenta: #f7768e;
+  --text: #e6edf3;
+  --muted: #a8b3bf;
+  --faint: #8b949e;
 }
 
 @theme inline {
   --color-background: var(--bg);
-  --color-foreground: var(--text-primary);
-  --font-sans: var(--font-poppins);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);
 }
 
@@ -29,58 +30,59 @@ html {
 
 body {
   background-color: var(--bg);
-  color: var(--text-primary);
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  color: var(--text);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--cyan), var(--purple));
-  border-radius: 3px;
+::selection { background: rgba(0, 200, 83, 0.35); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #21262d; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #30363d; }
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.title-gradient {
-  background: linear-gradient(135deg, var(--cyan), var(--purple));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+/* Accent word in headings — solid contribution green, no gradient */
+.title-gradient { color: var(--green); }
 
+/* Contribution-grid divider strip */
 .glow-line {
-  width: 84px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--cyan), var(--purple));
-  border-radius: 9999px;
-  margin: 0.75rem auto 0;
-  box-shadow: 0 0 20px rgba(0, 245, 255, 0.35), 0 0 40px rgba(124, 58, 237, 0.18);
+  width: 132px;
+  height: 11px;
+  margin-top: 1rem;
+  background-image:
+    linear-gradient(90deg,
+      #0e4429 0 11px, transparent 11px 15px,
+      #006d32 15px 26px, transparent 26px 30px,
+      #26a641 30px 41px, transparent 41px 45px,
+      #39d353 45px 56px, transparent 56px 60px,
+      #26a641 60px 71px, transparent 71px 75px,
+      #006d32 75px 86px, transparent 86px 90px,
+      #0e4429 90px 101px, transparent 101px 105px,
+      #161b22 105px 116px, transparent 116px 120px,
+      #f7768e 120px 131px);
+  background-repeat: no-repeat;
+  border-radius: 2px;
 }
 
+/* Flat GitHub-dark panel (legacy class name kept for untouched sections) */
 .glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
-
 .glass-card:hover {
-  border-color: rgba(0, 245, 255, 0.3);
-  box-shadow: 0 14px 44px rgba(0, 245, 255, 0.1), 0 10px 36px rgba(0, 0, 0, 0.55);
-  transform: translateY(-4px);
+  border-color: rgba(63, 185, 80, 0.55);
+  transform: translateY(-2px);
 }
 
 .btn-primary {
@@ -88,38 +90,60 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 28px;
-  border-radius: 9999px;
+  padding: 11px 24px;
+  border-radius: 8px;
   font-weight: 600;
   font-size: 0.94rem;
-  background: linear-gradient(135deg, var(--cyan), #00a8ff);
-  color: #05070a;
-  box-shadow: 0 4px 20px rgba(0, 245, 255, 0.3);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: #238636;
+  color: #ffffff;
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  transition: background 0.2s ease;
 }
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(0, 245, 255, 0.45);
-}
+.btn-primary:hover { background: #2ea043; }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 28px;
-  border-radius: 9999px;
+  padding: 11px 24px;
+  border-radius: 8px;
   font-weight: 600;
   font-size: 0.94rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.02);
-  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  background: #21262d;
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.btn-secondary:hover { border-color: #8b949e; background: #292e36; }
+
+.mono-label {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.8rem;
+  color: var(--green);
+  letter-spacing: 0.02em;
 }
 
-.btn-secondary:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
-  transform: translateY(-2px);
+/* Typing caret */
+@keyframes caret-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.typing-caret {
+  display: inline-block;
+  width: 9px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--green-bright);
+  animation: caret-blink 1s step-end infinite;
+}
+
+/* Contribution cells pulse (snake trail) */
+@keyframes cell-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.cell-pulse { animation: cell-pulse 3.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-caret, .cell-pulse { animation: none; }
+  html { scroll-behavior: auto; }
 }

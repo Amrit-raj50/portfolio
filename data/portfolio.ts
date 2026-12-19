@@ -136,7 +136,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'React & Frontend',
     subtitle: 'Web interfaces, state, and modern SSR',
-    accentColor: '#00f5ff',
+    accentColor: '#3fb950',
     items: [
       'React 19',
       'Next.js',
@@ -153,7 +153,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'React Native & Mobile',
     subtitle: 'Cross-platform mobile apps & device APIs',
-    accentColor: '#a855f7',
+    accentColor: '#bb9af7',
     items: [
       'React Native',
       'Expo (SDK 54–58)',
@@ -169,7 +169,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Backend, AI & Databases',
     subtitle: 'APIs, queues, realtime & LLM pipelines',
-    accentColor: '#22c55e',
+    accentColor: '#39d353',
     items: [
       'Node.js',
       'Express 5',
@@ -187,7 +187,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Systems & Developer Tools',
     subtitle: 'Open source, DSA & deployment',
-    accentColor: '#f59e0b',
+    accentColor: '#e0af68',
     items: [
       'Git & GitHub',
       'C++ & C',
@@ -209,7 +209,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'react',
     categoryLabel: 'Next.js & Full-Stack',
     badge: 'Next.js 16 · Live',
-    accentColor: '#f59e0b',
+    accentColor: '#e0af68',
     description:
       'Full-stack hardware store catalog with a protected owner admin dashboard. Public storefront with search and category filters, product pages with one-tap WhatsApp/Call enquiry, and admin tools for items, categories and store settings with Cloudinary image uploads.',
     highlights: [
@@ -227,7 +227,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'react-native',
     categoryLabel: 'React Native',
     badge: 'React Native · Expo 58',
-    accentColor: '#22c55e',
+    accentColor: '#39d353',
     description:
       'Offline-first planner for Indian Railways passengers when direct trains are unavailable or waitlisted. Searches 8,990 stations, 5,208 trains and 417,080 scheduled stops, rates transfer buffers, and saves journeys offline — in English and Hindi. Planning utility only; it does not book tickets or show live running status.',
     highlights: [
@@ -244,7 +244,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'react-native',
     categoryLabel: 'React Native',
     badge: 'React Native · Expo',
-    accentColor: '#a855f7',
+    accentColor: '#bb9af7',
     description:
       'Role-based mobile platform for Admins, Field Employees, and Clients built with Expo & TypeScript. Supports live GPS location broadcasting on interactive maps, task claiming, photo evidence uploads, and client complaint tracking.',
     highlights: [
@@ -261,7 +261,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'react',
     categoryLabel: 'React & Full-Stack',
     badge: 'AI + FastAPI',
-    accentColor: '#06b6d4',
+    accentColor: '#7aa2f7',
     description:
       'Full-stack repository intelligence platform powered by a 12-stage FastAPI MVC pipeline combining AST parsing, Ruff, Radon complexity scoring, Codespell, and concurrent LLM reasoning to onboard open-source contributors faster.',
     highlights: [
@@ -279,7 +279,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'react',
     categoryLabel: 'React & Full-Stack',
     badge: 'Full-Stack React',
-    accentColor: '#00f5ff',
+    accentColor: '#3fb950',
     description:
       'Browser-based code execution studio supporting JavaScript, Python, C++, and Java with custom stdin, a Monaco Editor workspace, PWA support, and optional JWT + MongoDB Atlas persistence for solved problems, streaks, and revision queues.',
     highlights: [
@@ -297,7 +297,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'hackathon',
     categoryLabel: 'Hackathon',
     badge: 'Internal-SIH Winner',
-    accentColor: '#10b981',
+    accentColor: '#3fb950',
     description:
       'Accessible React Native + Expo citizen app designed for low-friction civic reporting with Bhashini regional voice guidance, audio capture, multilingual i18next localization, offline-aware checks, and geotagged multipart photo uploads.',
     highlights: [
@@ -314,7 +314,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'react',
     categoryLabel: 'React & Full-Stack',
     badge: 'MERN Stack',
-    accentColor: '#f97316',
+    accentColor: '#ff9e64',
     description:
       'High-speed full-stack directory for searching, filtering, and exporting 155,000+ India Post PIN codes with cascading State, District and Taluk selectors, instant 6-digit lookup, debounced global search, and CSV downloads.',
     highlights: [
@@ -333,7 +333,7 @@ export const OPEN_SOURCE_PRS: OpenSourceRepo[] = [
     org: 'Git',
     repoUrl: 'https://github.com/git/git.github.io',
     stack: ['Jekyll', 'JavaScript', 'CSS', 'Markdown'],
-    accentColor: '#f97316',
+    accentColor: '#ff9e64',
     prs: [
       {
         number: '#873',
@@ -356,7 +356,7 @@ export const OPEN_SOURCE_PRS: OpenSourceRepo[] = [
     org: 'FOSSASIA',
     repoUrl: 'https://github.com/fossasia/scrum_helper',
     stack: ['JavaScript', 'WebExtension', 'Tauri', 'Biome'],
-    accentColor: '#00f5ff',
+    accentColor: '#3fb950',
     prs: [
       {
         number: '#867',
@@ -372,7 +372,7 @@ export const OPEN_SOURCE_PRS: OpenSourceRepo[] = [
     org: 'FOSSASIA',
     repoUrl: 'https://github.com/fossasia/eventyay-checkin',
     stack: ['Vite', 'Tailwind CSS', 'Docker', 'Vitest'],
-    accentColor: '#38bdf8',
+    accentColor: '#7aa2f7',
     prs: [
       {
         number: '#155',
@@ -391,8 +391,8 @@ export const SKILL_CERTIFICATES: SkillCertificate[] = [
     title: 'Frontend Developer (React)',
     issuer: 'HackerRank',
     date: 'April 2026',
-    color: '#00f5ff',
-    badge: '⚛️',
+    color: '#3fb950',
+    badge: 'REACT',
     image: '/images/fron.png',
     skills: ['React.js', 'JavaScript', 'CSS', 'Frontend Architecture'],
     description:
@@ -404,8 +404,8 @@ export const SKILL_CERTIFICATES: SkillCertificate[] = [
     issuer: 'Simplilearn SkillUP',
     date: '28th July 2025',
     credentialId: 'Code: 8696924',
-    color: '#f59e0b',
-    badge: '🤖',
+    color: '#e0af68',
+    badge: 'AI',
     image: '/images/cert_simplilearn.png',
     skills: ['Artificial Intelligence', 'Machine Learning', 'AI Concepts'],
   },
@@ -415,8 +415,8 @@ export const SKILL_CERTIFICATES: SkillCertificate[] = [
     issuer: 'Reliance Foundation Skilling Academy',
     date: '20th June 2025',
     credentialId: 'ID: RFSA000228747',
-    color: '#10b981',
-    badge: '🐍',
+    color: '#3fb950',
+    badge: 'PY',
     image: '/images/cert_reliance.png',
     skills: ['Python', 'Programming', 'Problem Solving'],
   },
@@ -431,8 +431,8 @@ export const HACKATHON_CERTIFICATES: HackathonCertificate[] = [
     position: 'Finalist',
     repoUrl: 'https://github.com/Amrit-raj50/Sanjeevani_Su_Startup',
     repoLabel: 'View Repo',
-    color: '#3b82f6',
-    badge: '🏆',
+    color: '#7aa2f7',
+    badge: 'WCE',
     image: '/images/walchand.jpeg',
     problem:
       'Critical delay in accessing patient medical history and coordinating emergency response during road accidents.',
@@ -449,8 +449,8 @@ export const HACKATHON_CERTIFICATES: HackathonCertificate[] = [
     position: 'Participation',
     repoUrl: 'https://github.com/Amrit-raj50/Sanjeevani_Su_Startup',
     repoLabel: 'View Repo',
-    color: '#10b981',
-    badge: '🏥',
+    color: '#3fb950',
+    badge: 'SU',
     image: '/images/su_hackathon.jpeg',
     problem:
       'Fragmented emergency coordination between bystanders, ambulances, hospitals, and pharmacies during trauma events.',
@@ -465,8 +465,8 @@ export const HACKATHON_CERTIFICATES: HackathonCertificate[] = [
     issuer: 'IEEE Student Branch',
     date: '27th–28th January 2026',
     position: 'Participation',
-    color: '#a855f7',
-    badge: '⚙️',
+    color: '#bb9af7',
+    badge: 'IEEE',
     image: '/images/electrosphere.jpeg',
     problem:
       'Manual inspection delays when detecting structural micro-cracks in industrial manufacturing components.',
@@ -508,12 +508,8 @@ export const FIGMA_DESIGNS: FigmaDesign[] = [
 ];
 
 export const NAV_LINKS = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
-  { name: 'Skills', href: '/skills' },
-  { name: 'Projects', href: '/projects' },
+  { name: 'Work', href: '/projects' },
   { name: 'Open Source', href: '/open-source' },
-  { name: 'Certificates', href: '/certificates' },
-  { name: 'Figma', href: '/figma' },
+  { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ];

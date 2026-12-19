@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata = buildPageMetadata({
   title: 'Projects',
   description:
-    'Featured projects by Amrit Raj across React & Full-Stack (leetCompiler, Tozo, pincode, Rent My Outfit), React Native (fieldOps, Samadhan Setu), Experimental (serverLog_Analyzer), and Hackathons (Sanjeevani, Report_Maro).',
+    'Selected work by Amrit Raj: Shree Ram Hardware, BharatYatra, fieldOps, Tozo, leetCompiler, Samadhan Setu Mobile and India Post PIN Explorer.',
   path: '/projects',
 });
 

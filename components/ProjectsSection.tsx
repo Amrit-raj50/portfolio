@@ -1,226 +1,174 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  ExternalLink,
-  Globe,
-  Smartphone,
-  FlaskConical,
-  Trophy,
-  GitFork,
-} from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ArrowUpRight, GitBranch } from 'lucide-react';
 import { PROJECTS, type ProjectCategory } from '@/data/portfolio';
 import SectionHeader from './SectionHeader';
-import { SocialIconSvg } from './SocialIcons';
 
-type FilterTab = 'all' | ProjectCategory;
-
-const FILTER_TABS: Array<{ id: FilterTab; label: string }> = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'react', label: 'React & Full-Stack' },
+const FILTERS: { id: ProjectCategory | 'all'; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'react', label: 'Web / Full-Stack' },
   { id: 'react-native', label: 'React Native' },
-  { id: 'experimental', label: 'Experimental' },
-  { id: 'hackathon', label: 'Hackathons' },
+  { id: 'hackathon', label: 'Hackathon' },
 ];
 
-function getCategoryIcon(category: ProjectCategory) {
-  switch (category) {
-    case 'react':
-      return Globe;
-    case 'react-native':
-      return Smartphone;
-    case 'experimental':
-      return FlaskConical;
-    case 'hackathon':
-      return Trophy;
+const LANG_DOTS: Record<string, string> = {
+  TypeScript: '#3178c6',
+  JavaScript: '#f1e05a',
+  Python: '#3572A5',
+  'React Native': '#61dafb',
+  React: '#61dafb',
+  'Next.js 16': '#e6edf3',
+};
+
+function langDot(tech: string): string {
+  for (const key of Object.keys(LANG_DOTS)) {
+    if (tech.startsWith(key)) return LANG_DOTS[key];
   }
+  return '#8b949e';
 }
 
-export default function ProjectsSection({ headingAs = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
-  const [activeTab, setActiveTab] = useState<FilterTab>('all');
-
-  const filtered =
-    activeTab === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeTab);
+export default function ProjectsSection({
+  headingAs = 'h2',
+}: {
+  headingAs?: 'h1' | 'h2';
+}) {
+  const [filter, setFilter] = useState<ProjectCategory | 'all'>('all');
+  const visible = useMemo(
+    () => (filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
+    [filter]
+  );
 
   return (
-    <section id="projects" className="relative overflow-hidden py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -left-24 h-[460px] w-[460px] rounded-full bg-[#00f5ff] opacity-[0.05] blur-[130px]"
-      />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
+    <section id="projects" className="py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeader
           as={headingAs}
-          title="Featured"
-          highlight="Projects"
-          subtitle="Categorized across React & Full-Stack web platforms, React Native mobile apps, systems experiments, and national hackathon builds."
+          eyebrow="// selected-work"
+          title="Selected"
+          highlight="Work"
+          subtitle="Real products and hackathon builds — storefronts, offline-first mobile apps, AI tooling, and civic tech."
         />
 
-        {/* Category Tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="mb-10 flex flex-wrap justify-center gap-2.5"
-        >
-          {FILTER_TABS.map((tab) => {
+        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          {FILTERS.map((f) => {
             const count =
-              tab.id === 'all'
+              f.id === 'all'
                 ? PROJECTS.length
-                : PROJECTS.filter((p) => p.category === tab.id).length;
-            const isActive = activeTab === tab.id;
-
+                : PROJECTS.filter((p) => p.category === f.id).length;
+            if (count === 0) return null;
+            const active = filter === f.id;
             return (
               <button
-                key={tab.id}
+                key={f.id}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm ${
-                  isActive
-                    ? 'border-[#00f5ff]/70 bg-[#00f5ff]/15 text-[#00f5ff] shadow-[0_0_20px_rgba(0,245,255,0.2)]'
-                    : 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white'
+                onClick={() => setFilter(f.id)}
+                aria-pressed={active}
+                className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors ${
+                  active
+                    ? 'border-[#3fb950] bg-[#3fb950]/15 text-[#39d353]'
+                    : 'border-[#30363d] bg-[#161b22] text-[#a8b3bf] hover:border-[#8b949e] hover:text-[#e6edf3]'
                 }`}
               >
-                <span>{tab.label}</span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] ${
-                    isActive
-                      ? 'bg-[#00f5ff]/20 text-[#00f5ff]'
-                      : 'bg-white/[0.06] text-zinc-500'
-                  }`}
-                >
-                  {count}
-                </span>
+                {f.label} <span className="text-[#8b949e]">{count}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Project Cards Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {filtered.map((project) => {
-            const Icon = getCategoryIcon(project.category);
+        <div className="grid gap-5 md:grid-cols-2">
+          {visible.map((project, index) => (
+            <article
+              key={project.id}
+              className={`flex flex-col overflow-hidden rounded-xl border border-[#30363d] bg-[#161b22] transition-colors hover:border-[#3fb950]/60 ${
+                index === 0 && filter === 'all' ? 'md:col-span-2' : ''
+              }`}
+            >
+              {/* Terminal-window header panel */}
+              <div className="border-b border-[#30363d] bg-[#0d1117] px-5 py-3">
+                <div className="flex items-center gap-2" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#f7768e]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#e0af68]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#39d353]" />
+                  <span className="ml-3 truncate font-mono text-xs text-[#8b949e]">
+                    ~/projects/{project.id}
+                  </span>
+                </div>
+                <p className="mt-3 font-mono text-xs text-[#7aa2f7]">
+                  $ open {project.title}
+                  <span className="text-[#8b949e]"> · {project.categoryLabel}</span>
+                </p>
+              </div>
 
-            return (
-              <article
-                key={project.id}
-                className="glass-card flex flex-col overflow-hidden"
-              >
-                {/* Stylized visual header */}
-                <div
-                  className="relative flex items-center justify-between border-b border-white/[0.07] px-6 py-5"
-                  style={{
-                    background: `linear-gradient(135deg, ${project.accentColor}18 0%, rgba(15,17,23,0.9) 65%)`,
-                  }}
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border"
-                      style={{
-                        borderColor: `${project.accentColor}45`,
-                        backgroundColor: `${project.accentColor}15`,
-                        color: project.accentColor,
-                      }}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <span className="block text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
-                        {project.categoryLabel}
-                      </span>
-                      <h3 className="text-lg font-bold text-white">{project.title}</h3>
-                    </div>
-                  </div>
-
-                  <span
-                    className="rounded-full border px-3 py-1 text-[11px] font-semibold"
-                    style={{
-                      borderColor: `${project.accentColor}50`,
-                      backgroundColor: `${project.accentColor}18`,
-                      color: project.accentColor,
-                    }}
-                  >
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <h3 className="text-xl font-bold text-[#e6edf3]">{project.title}</h3>
+                  <span className="rounded-full border border-[#30363d] px-2.5 py-0.5 font-mono text-[11px] text-[#bb9af7]">
                     {project.badge}
                   </span>
                 </div>
+                <p className="mt-1 text-sm font-medium text-[#a8b3bf]">{project.subtitle}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#a8b3bf]">
+                  {project.description}
+                </p>
+                <ul className="mt-3 space-y-1.5">
+                  {project.highlights.map((h) => (
+                    <li key={h} className="flex gap-2 text-sm text-[#a8b3bf]">
+                      <span className="mt-0.5 font-mono text-[#39d353]" aria-hidden="true">+</span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                {/* Body */}
-                <div className="flex flex-1 flex-col gap-4 p-6">
-                  <div>
-                    <p className="text-xs font-semibold text-zinc-300">
-                      {project.subtitle}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <ul className="space-y-1.5 text-xs text-zinc-300">
-                    {project.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: project.accentColor }}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
-                    {project.tech.map((t) => (
+                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
+                  {project.tech.map((t) => (
+                    <span key={t} className="inline-flex items-center gap-1.5 font-mono text-xs text-[#a8b3bf]">
                       <span
-                        key={t}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-zinc-300"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                        className="h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: langDot(t) }}
+                        aria-hidden="true"
+                      />
+                      {t}
+                    </span>
+                  ))}
+                </div>
 
-                  <div className="flex flex-wrap items-center gap-4 border-t border-white/[0.07] pt-4 text-xs font-semibold">
+                <div className="mt-5 flex flex-wrap gap-3 border-t border-[#30363d] pt-4">
+                  {project.live && (
                     <a
-                      href={project.github}
+                      href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-zinc-300 transition hover:text-[#00f5ff]"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#39d353] hover:underline"
                     >
-                      <SocialIconSvg label="GitHub" className="h-3.5 w-3.5" />
-                      Source Code
+                      Live Demo
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
-
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#00f5ff] transition hover:underline"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        Live Demo
-                      </a>
-                    )}
-
-                    {project.secondaryRepo && (
-                      <a
-                        href={project.secondaryRepo.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-white"
-                      >
-                        <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
-                        {project.secondaryRepo.label}
-                      </a>
-                    )}
-                  </div>
+                  )}
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7aa2f7] hover:underline"
+                  >
+                    <GitBranch className="h-4 w-4" aria-hidden="true" />
+                    Source Code
+                  </a>
+                  {project.secondaryRepo && (
+                    <a
+                      href={project.secondaryRepo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7aa2f7] hover:underline"
+                    >
+                      <GitBranch className="h-4 w-4" aria-hidden="true" />
+                      {project.secondaryRepo.label}
+                    </a>
+                  )}
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
