@@ -93,7 +93,7 @@ export const SITE_CONFIG = {
   role: 'Full Stack & React Native Engineer',
   headline: 'Software Engineer · B.E. Computer Engineering Student',
   tagline:
-    'Building full-stack React & FastAPI platforms, React Native mobile apps, AI-driven hackathon systems, and upstream open-source contributions.',
+    'Building full-stack React & Node platforms, React Native mobile apps, AI-driven hackathon systems, and upstream open-source contributions.',
   url: 'https://amrit-raj-jh.vercel.app',
   email: 'amrit.raj.cg@gmail.com',
   location: 'Gujarat, India',
@@ -179,7 +179,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Node.js',
       'Express 5',
       'Python',
-      'FastAPI',
       'MongoDB & Mongoose',
       'PostgreSQL & Prisma',
       'Supabase',

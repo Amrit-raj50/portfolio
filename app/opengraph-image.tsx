@@ -65,7 +65,7 @@ export default async function Image() {
             Full Stack & React Native Engineer
           </div>
           <div style={{ fontSize: 24, color: '#a1a1aa', maxWidth: 920, lineHeight: 1.45 }}>
-            React · Next.js · TypeScript · React Native · FastAPI · Node.js · Open Source Contributor
+            React · Next.js · TypeScript · React Native · Node.js · Open Source Contributor
           </div>
         </div>
 

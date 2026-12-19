@@ -18,7 +18,7 @@ export default function SkillsSection({
           eyebrow="// skills"
           title="Technical"
           highlight="Skills"
-          subtitle="Core technologies drawn directly from shipped React, React Native, FastAPI, Node.js, and hackathon repositories."
+          subtitle="Core technologies drawn directly from shipped React, React Native, Node.js, and hackathon repositories."
         />
 
         <div className="grid gap-5 sm:grid-cols-2">

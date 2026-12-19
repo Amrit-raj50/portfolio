@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata = buildPageMetadata({
   title: 'Skills',
   description:
-    'Technical skills of Amrit Raj across React 19, Next.js, TypeScript, React Native, Expo, Node.js, Express, Python, FastAPI, MongoDB, PostgreSQL, and Supabase.',
+    'Technical skills of Amrit Raj across React 19, Next.js, TypeScript, React Native, Expo, Node.js, Express, Python, MongoDB, PostgreSQL, and Supabase.',
   path: '/skills',
 });
 

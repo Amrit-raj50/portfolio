@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata = buildPageMetadata({
   title: 'About',
   description:
-    'Learn about Amrit Raj — B.E. Computer Engineering student building React, Next.js, FastAPI, React Native apps, and upstream open-source contributions.',
+    'Learn about Amrit Raj — B.E. Computer Engineering student building React, Next.js, Node.js and React Native apps, and upstream open-source contributions.',
   path: '/about',
 });
 

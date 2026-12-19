@@ -25,7 +25,7 @@ export default function AboutSection({
             <p className="mt-4 text-sm leading-relaxed text-[#a8b3bf] sm:text-base">
               I started by recreating interfaces in HTML, CSS, and JavaScript — and
               building small games along the way — then grew into end-to-end
-              TypeScript, React, Next.js, Express, FastAPI, and React Native
+              TypeScript, React, Next.js, Express, Node.js, and React Native
               applications. From an online multi-language code compiler to an AI
               repository analyzer and an offline-first train planner, I focus on
               shipping systems that solve concrete problems.

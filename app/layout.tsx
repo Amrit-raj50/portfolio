@@ -43,7 +43,6 @@ export const metadata: Metadata = {
     'React Native Developer',
     'Next.js Portfolio',
     'TypeScript',
-    'FastAPI',
     'Open Source Contributor',
     'FOSSASIA',
     'Git Developer Pages',
@@ -68,7 +67,7 @@ export const metadata: Metadata = {
     siteName: `${SITE_CONFIG.name} Portfolio`,
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.role}`,
     description:
-      'Full Stack & React Native Engineer building React, Next.js, FastAPI, Expo mobile apps, and upstream open-source contributions.',
+      'Full Stack & React Native Engineer building React, Next.js, Node.js and Expo mobile apps, and upstream open-source contributions.',
   },
   twitter: {
     card: 'summary_large_image',

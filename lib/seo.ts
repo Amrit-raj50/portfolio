@@ -64,7 +64,6 @@ export function getPersonJsonLd() {
       'Node.js',
       'Express',
       'Python',
-      'FastAPI',
       'MongoDB',
       'PostgreSQL',
       'Supabase',
