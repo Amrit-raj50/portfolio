@@ -97,12 +97,16 @@ export default function ProjectsSection({
               }`}
             >
               {project.image && (
-                <div className="relative aspect-video w-full overflow-hidden border-b border-[#30363d] bg-[#0d1117]">
+                <div
+                  className={`relative aspect-video w-full overflow-hidden border-b border-[#30363d] bg-[#0d1117] ${
+                    index === 0 && filter === 'all' ? 'md:aspect-[21/9]' : ''
+                  }`}
+                >
                   <Image
                     src={project.image}
                     alt={project.imageAlt ?? `${project.title} screenshot`}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes={index === 0 && filter === 'all' ? '(max-width: 768px) 100vw, 1152px' : '(max-width: 768px) 100vw, 50vw'}
                     className="object-cover object-top"
                   />
                 </div>

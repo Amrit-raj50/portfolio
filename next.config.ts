@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "raw.githubusercontent.com" },
       { protocol: "https", hostname: "s0.wp.com" },
       { protocol: "https", hostname: "opengraph.githubassets.com" },
+      { protocol: "https", hostname: "image.thum.io" },
     ],
   },
   experimental: {

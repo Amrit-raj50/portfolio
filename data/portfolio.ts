@@ -310,7 +310,7 @@ export const PROJECTS: ProjectItem[] = [
     problem: 'DSA practice means switching tools to run code, track streaks and manage revisions.',
     role: 'Solo — editor, code execution, auth and persistence.',
     outcome: 'Multi-language runner with JWT/MongoDB streaks and revision queues, live.',
-    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fleet-compiler.vercel.app%2F?w=1200',
+    image: 'https://image.thum.io/get/width/1200/crop/675/https://leet-compiler.vercel.app/',
     imageAlt: 'leetCompiler online code editor live homepage screenshot',
     highlights: [
       'Monaco Editor + multi-language execution with stdin',
@@ -355,7 +355,7 @@ export const PROJECTS: ProjectItem[] = [
     problem: 'Searching 155,000+ PIN codes across scattered sources is slow and painful.',
     role: 'Solo — MERN search and export platform.',
     outcome: 'Cascading State/District/Taluk search with CSV export, live demo.',
-    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fpincode-india7.netlify.app%2F?w=1200',
+    image: 'https://image.thum.io/get/width/1200/crop/675/https://pincode-india7.netlify.app/',
     imageAlt: 'India Post PIN Explorer live search homepage screenshot',
     highlights: [
       'Cascading State/District/Taluk APIs & debounced global search',
