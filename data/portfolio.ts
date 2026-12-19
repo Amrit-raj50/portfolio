@@ -13,6 +13,11 @@ export interface ProjectItem {
   badge: string;
   accentColor: string;
   description: string;
+  problem: string;
+  role: string;
+  outcome: string;
+  image?: string;
+  imageAlt?: string;
   highlights: string[];
   tech: string[];
   github: string;
@@ -128,7 +133,7 @@ export const SITE_CONFIG = {
 export const HERO_STATS = [
   { num: '1,500+', label: 'GitHub Contributions', icon: '⚡' },
   { num: '04', label: 'Upstream Merged PRs', icon: '🔀' },
-  { num: '07', label: 'Featured Projects', icon: '💻' },
+  { num: '07', label: 'Projects Built', icon: '💻' },
   { num: "WCE '26", label: 'Hackathon Finalist', icon: '🏆' },
 ];
 
@@ -212,6 +217,9 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#e0af68',
     description:
       'Full-stack hardware store catalog with a protected owner admin dashboard. Public storefront with search and category filters, product pages with one-tap WhatsApp/Call enquiry, and admin tools for items, categories and store settings with Cloudinary image uploads.',
+    problem: 'Local hardware store had no online catalog; customers could not browse stock or enquire remotely.',
+    role: 'Solo — design, Next.js storefront, admin dashboard, auth and deployment.',
+    outcome: 'Live storefront with WhatsApp/Call enquiry and owner-managed inventory.',
     highlights: [
       'JWT session auth with rate-limited login, Zod validation and security headers',
       'Dynamic sitemap/robots, SEO metadata and noindex protection on admin routes',
@@ -230,6 +238,11 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#39d353',
     description:
       'Offline-first planner for Indian Railways passengers when direct trains are unavailable or waitlisted. Searches 8,990 stations, 5,208 trains and 417,080 scheduled stops, rates transfer buffers, and saves journeys offline — in English and Hindi. Planning utility only; it does not book tickets or show live running status.',
+    problem: 'Direct trains are often unavailable or waitlisted, and passengers cannot judge whether a 1-stop transfer is safe.',
+    role: 'Solo — timetable data pipeline, offline search, UI and Android APK.',
+    outcome: 'Offline planner over 8,990 stations / 5,208 trains, in English and Hindi, shipped as an Android APK.',
+    image: 'https://raw.githubusercontent.com/Amrit-raj50/Bharat_Yatra/main/docs/screenshots/home.jpg',
+    imageAlt: 'BharatYatra app home screen for planning 1-stop train connections',
     highlights: [
       'Rule-based Tight/OK/Comfortable buffer ratings with late-night transfer warnings',
       'Offline SQLite fallback and bookmarks, bilingual English/Hindi UI, Android APK',
@@ -247,6 +260,9 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#bb9af7',
     description:
       'Role-based mobile platform for Admins, Field Employees, and Clients built with Expo & TypeScript. Supports live GPS location broadcasting on interactive maps, task claiming, photo evidence uploads, and client complaint tracking.',
+    problem: 'Field teams were coordinated over calls, with no live location or proof of completed work.',
+    role: 'Team build — React Native app and role-based flows for admins, employees and clients.',
+    outcome: 'Live GPS tracking, task claiming and photo evidence in one mobile platform.',
     highlights: [
       'Three distinct mobile roles with Expo Router & Bottom Tabs',
       'Live GPS coordinates + React Native Maps & image evidence',
@@ -264,6 +280,9 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#7aa2f7',
     description:
       'Full-stack repository intelligence platform powered by a 12-stage FastAPI MVC pipeline combining AST parsing, Ruff, Radon complexity scoring, Codespell, and concurrent LLM reasoning to onboard open-source contributors faster.',
+    problem: 'New contributors waste hours understanding an unfamiliar repository before their first PR.',
+    role: 'Solo — FastAPI analysis pipeline and React dashboard.',
+    outcome: '12-stage AST/static-analysis + AI repo report, with a live demo.',
     highlights: [
       '12-stage AST, static analysis (Ruff/Radon) & AI reasoning pipeline',
       'GitHub OAuth via Vercel serverless + interactive health dashboard',
@@ -282,6 +301,9 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#3fb950',
     description:
       'Browser-based code execution studio supporting JavaScript, Python, C++, and Java with custom stdin, a Monaco Editor workspace, PWA support, and optional JWT + MongoDB Atlas persistence for solved problems, streaks, and revision queues.',
+    problem: 'DSA practice means switching tools to run code, track streaks and manage revisions.',
+    role: 'Solo — editor, code execution, auth and persistence.',
+    outcome: 'Multi-language runner with JWT/MongoDB streaks and revision queues, live.',
     highlights: [
       'Monaco Editor + multi-language execution with stdin',
       'Standalone runner + Integrated JWT/MongoDB Atlas streak mode',
@@ -300,6 +322,9 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#3fb950',
     description:
       'Accessible React Native + Expo citizen app designed for low-friction civic reporting with Bhashini regional voice guidance, audio capture, multilingual i18next localization, offline-aware checks, and geotagged multipart photo uploads.',
+    problem: 'Civic complaints are hard to file for low-literacy and regional-language users.',
+    role: 'Team hackathon build — React Native app flows.',
+    outcome: 'Voice-first multilingual civic reporting app; Internal-SIH winner.',
     highlights: [
       'Bhashini voice guide + screen-level audio & i18next localization',
       'Expo 57, NativeWind, SecureStore & geotagged media capture',
@@ -317,6 +342,9 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#ff9e64',
     description:
       'High-speed full-stack directory for searching, filtering, and exporting 155,000+ India Post PIN codes with cascading State, District and Taluk selectors, instant 6-digit lookup, debounced global search, and CSV downloads.',
+    problem: 'Searching 155,000+ PIN codes across scattered sources is slow and painful.',
+    role: 'Solo — MERN search and export platform.',
+    outcome: 'Cascading State/District/Taluk search with CSV export, live demo.',
     highlights: [
       'Cascading State/District/Taluk APIs & debounced global search',
       'One-click CSV export backed by Express 5 + MongoDB indexing',

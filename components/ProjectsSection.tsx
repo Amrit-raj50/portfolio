@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, GitBranch } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, GitBranch } from 'lucide-react';
 import { PROJECTS, type ProjectCategory } from '@/data/portfolio';
 import SectionHeader from './SectionHeader';
 
@@ -28,16 +30,24 @@ function langDot(tech: string): string {
   return '#8b949e';
 }
 
+const FEATURED_IDS = ['shree-ram-hardware', 'bharatyatra', 'tozo', 'fieldops'];
+
 export default function ProjectsSection({
   headingAs = 'h2',
+  featuredOnly = false,
 }: {
   headingAs?: 'h1' | 'h2';
+  featuredOnly?: boolean;
 }) {
   const [filter, setFilter] = useState<ProjectCategory | 'all'>('all');
-  const visible = useMemo(
-    () => (filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
-    [filter]
-  );
+  const visible = useMemo(() => {
+    if (featuredOnly) {
+      return FEATURED_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(
+        (p): p is (typeof PROJECTS)[number] => Boolean(p)
+      );
+    }
+    return filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  }, [filter, featuredOnly]);
 
   return (
     <section id="projects" className="py-20">
@@ -50,6 +60,7 @@ export default function ProjectsSection({
           subtitle="Real products and hackathon builds — storefronts, offline-first mobile apps, AI tooling, and civic tech."
         />
 
+        {!featuredOnly && (
         <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => {
             const count =
@@ -75,6 +86,7 @@ export default function ProjectsSection({
             );
           })}
         </div>
+        )}
 
         <div className="grid gap-5 md:grid-cols-2">
           {visible.map((project, index) => (
@@ -84,6 +96,17 @@ export default function ProjectsSection({
                 index === 0 && filter === 'all' ? 'md:col-span-2' : ''
               }`}
             >
+              {project.image && (
+                <div className="relative aspect-video w-full overflow-hidden border-b border-[#30363d] bg-[#0d1117]">
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt ?? `${project.title} screenshot`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              )}
               {/* Terminal-window header panel */}
               <div className="border-b border-[#30363d] bg-[#0d1117] px-5 py-3">
                 <div className="flex items-center gap-2" aria-hidden="true">
@@ -111,14 +134,22 @@ export default function ProjectsSection({
                 <p className="mt-3 text-sm leading-relaxed text-[#a8b3bf]">
                   {project.description}
                 </p>
-                <ul className="mt-3 space-y-1.5">
-                  {project.highlights.map((h) => (
-                    <li key={h} className="flex gap-2 text-sm text-[#a8b3bf]">
-                      <span className="mt-0.5 font-mono text-[#39d353]" aria-hidden="true">+</span>
-                      <span>{h}</span>
-                    </li>
+                <dl className="mt-4 space-y-2 border-l-2 border-[#30363d] pl-4">
+                  {(
+                    [
+                      ['Problem', project.problem],
+                      ['My role', project.role],
+                      ['Outcome', project.outcome],
+                    ] as const
+                  ).map(([label, value]) => (
+                    <div key={label} className="flex gap-2 text-sm leading-relaxed">
+                      <dt className="w-20 shrink-0 font-mono text-xs font-semibold tracking-wide text-[#39d353] uppercase">
+                        {label}
+                      </dt>
+                      <dd className="text-[#a8b3bf]">{value}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
 
                 <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
                   {project.tech.map((t) => (
@@ -170,6 +201,18 @@ export default function ProjectsSection({
             </article>
           ))}
         </div>
+
+        {featuredOnly && (
+          <div className="mt-8 text-center">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 rounded-md border border-[#30363d] bg-[#161b22] px-5 py-2.5 font-mono text-sm font-semibold text-[#39d353] transition-colors hover:border-[#3fb950]"
+            >
+              View all {PROJECTS.length} projects
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

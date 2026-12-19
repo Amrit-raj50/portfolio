@@ -10,7 +10,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <ProjectsSection />
+      <ProjectsSection featuredOnly />
       <OpenSourceSection />
       <AboutSection />
       <CertificatesSection />
