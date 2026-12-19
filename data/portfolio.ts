@@ -127,7 +127,7 @@ export const SITE_CONFIG = {
 
 export const HERO_STATS = [
   { num: '1,500+', label: 'GitHub Contributions', icon: '⚡' },
-  { num: '08', label: 'Upstream Merged PRs', icon: '🔀' },
+  { num: '04', label: 'Upstream Merged PRs', icon: '🔀' },
   { num: '07', label: 'Featured Projects', icon: '💻' },
   { num: "WCE '26", label: 'Hackathon Finalist', icon: '🏆' },
 ];
@@ -380,61 +380,6 @@ export const OPEN_SOURCE_PRS: OpenSourceRepo[] = [
         url: 'https://github.com/fossasia/eventyay-checkin/pull/155',
         mergedAt: 'Sep 13, 2026',
         summary: 'Documented kiosk badge printing, attendee check-in, and exhibitor lead scanning setup.',
-      },
-    ],
-  },
-  {
-    repo: 'Abhishek-Verma0/Employee-Leave-Management-System',
-    org: "GSSoC '26",
-    repoUrl: 'https://github.com/Abhishek-Verma0/Employee-Leave-Management-System',
-    stack: ['React', 'Tailwind CSS', 'MERN'],
-    accentColor: '#22c55e',
-    prs: [
-      {
-        number: '#41',
-        title: 'Fix mobile role-breakdown table overflow in UserTable',
-        url: 'https://github.com/Abhishek-Verma0/Employee-Leave-Management-System/pull/41',
-        mergedAt: 'May 29, 2026',
-        summary: 'Resolved responsive table wrapping and horizontal overflow on mobile viewports.',
-      },
-      {
-        number: '#22',
-        title: 'Resolve Admin Dashboard summary card text overflow on mobile',
-        url: 'https://github.com/Abhishek-Verma0/Employee-Leave-Management-System/pull/22',
-        mergedAt: 'May 20, 2026',
-        summary: 'Fixed mobile card wrapping and layout spacing for small screens (fixes #21).',
-      },
-    ],
-  },
-  {
-    repo: 'omkarhole/Alumni-Management-System',
-    org: 'Community OSS',
-    repoUrl: 'https://github.com/omkarhole/Alumni-Management-System',
-    stack: ['React', 'CSS', 'MERN'],
-    accentColor: '#a855f7',
-    prs: [
-      {
-        number: '#217',
-        title: 'Fix 4 frontend build & compilation errors',
-        url: 'https://github.com/omkarhole/Alumni-Management-System/pull/217',
-        mergedAt: 'May 23, 2026',
-        summary: 'Resolved missing icon imports, duplicate declarations, JSX syntax, and CSS brace errors (fixes #215).',
-      },
-    ],
-  },
-  {
-    repo: 'Raushankumar0720/UI-Intelligence-Engine',
-    org: 'Community OSS',
-    repoUrl: 'https://github.com/Raushankumar0720/UI-Intelligence-Engine',
-    stack: ['React 19', 'Vite', 'CSS3'],
-    accentColor: '#f59e0b',
-    prs: [
-      {
-        number: '#2',
-        title: 'Mobile UI responsiveness fixes & auth copy standardization',
-        url: 'https://github.com/Raushankumar0720/UI-Intelligence-Engine/pull/2',
-        mergedAt: 'May 7, 2026',
-        summary: 'Improved mobile layout in auth showcase pages and unified Sign In / Sign Up copy.',
       },
     ],
   },

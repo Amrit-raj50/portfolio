@@ -20,7 +20,7 @@ const focusPillars = [
   {
     icon: GitBranch,
     title: 'Upstream Open Source',
-    desc: '8 merged PRs across git, FOSSASIA, and GSSoC repositories plus active collaboration on community full-stack builds.',
+    desc: '4 merged PRs across Git and FOSSASIA repositories — documentation, syntax highlighting, and developer-workflow improvements.',
     color: '#22c55e',
   },
 ];

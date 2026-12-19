@@ -24,7 +24,7 @@ export default function OpenSourceSection({ headingAs = 'h2' }: { headingAs?: 'h
           as={headingAs}
           title="Open Source"
           highlight="Contributions"
-          subtitle={`${totalMergedPRs} upstream pull requests genuinely merged across ${OPEN_SOURCE_PRS.length} external open-source repositories including Git, FOSSASIA, and GSSoC '26.`}
+          subtitle={`${totalMergedPRs} upstream pull requests genuinely merged across ${OPEN_SOURCE_PRS.length} external open-source repositories in the Git and FOSSASIA organizations.`}
         />
 
         <div className="grid gap-6 md:grid-cols-2">
