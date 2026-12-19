@@ -41,6 +41,11 @@ export default function HeroSection() {
             {SITE_CONFIG.tagline}
           </p>
 
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+            {SITE_CONFIG.availability}
+          </p>
+
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
             <a
               href={SITE_CONFIG.resumeUrl}
@@ -55,6 +60,9 @@ export default function HeroSection() {
               Explore Projects
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <a href={`mailto:${SITE_CONFIG.email}`} className="btn-secondary">
+              Contact
+            </a>
           </div>
 
           <div className="mt-7">

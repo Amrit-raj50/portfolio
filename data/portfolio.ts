@@ -89,9 +89,10 @@ export const SITE_CONFIG = {
   headline: 'Software Engineer · B.E. Computer Engineering Student',
   tagline:
     'Building full-stack React & FastAPI platforms, React Native mobile apps, AI-driven hackathon systems, and upstream open-source contributions.',
-  url: 'https://amrit-raj-50.vercel.app',
+  url: 'https://amrit-raj-jh.vercel.app',
   email: 'amrit.raj.cg@gmail.com',
-  location: 'India',
+  location: 'Gujarat, India',
+  availability: 'Open to software engineering internships · Remote / Gujarat',
   education: {
     degree: 'B.E. in Computer Engineering',
     institution: 'Swaminarayan University, Kalol, Gandhinagar, Gujarat',
@@ -117,11 +118,6 @@ export const SITE_CONFIG = {
       handle: '@AmritRaj0017',
     },
     {
-      label: 'YouTube',
-      href: 'https://www.youtube.com/@Amrit-q7p',
-      handle: '@Amrit-q7p',
-    },
-    {
       label: 'LeetCode',
       href: 'https://leetcode.com/u/amritrajjh17/',
       handle: 'amritrajjh17',
@@ -132,7 +128,7 @@ export const SITE_CONFIG = {
 export const HERO_STATS = [
   { num: '1,500+', label: 'GitHub Contributions', icon: '⚡' },
   { num: '08', label: 'Upstream Merged PRs', icon: '🔀' },
-  { num: '09+', label: 'Featured Builds', icon: '💻' },
+  { num: '07', label: 'Featured Projects', icon: '💻' },
   { num: "WCE '26", label: 'Hackathon Finalist', icon: '🏆' },
 ];
 
@@ -160,7 +156,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     accentColor: '#a855f7',
     items: [
       'React Native',
-      'Expo (SDK 54–57)',
+      'Expo (SDK 54–58)',
       'Expo Router',
       'NativeWind',
       'React Navigation',
@@ -206,7 +202,76 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  // ── React & Full-Stack ───────────────────────────────────────────────────
+  {
+    id: 'shree-ram-hardware',
+    title: 'Shree Ram Hardware',
+    subtitle: 'Full-Stack Store Catalog & Admin Inventory Platform',
+    category: 'react',
+    categoryLabel: 'Next.js & Full-Stack',
+    badge: 'Next.js 16 · Live',
+    accentColor: '#f59e0b',
+    description:
+      'Full-stack hardware store catalog with a protected owner admin dashboard. Public storefront with search and category filters, product pages with one-tap WhatsApp/Call enquiry, and admin tools for items, categories and store settings with Cloudinary image uploads.',
+    highlights: [
+      'JWT session auth with rate-limited login, Zod validation and security headers',
+      'Dynamic sitemap/robots, SEO metadata and noindex protection on admin routes',
+    ],
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'MongoDB', 'Tailwind CSS v4', 'Cloudinary', 'Zod'],
+    github: 'https://github.com/Amrit-raj50/shree_ram_hardware',
+    live: 'https://shree-ram-hardware.vercel.app',
+  },
+  {
+    id: 'bharatyatra',
+    title: 'BharatYatra',
+    subtitle: 'Offline-First 1-Stop Train Connection Planner',
+    category: 'react-native',
+    categoryLabel: 'React Native',
+    badge: 'React Native · Expo 58',
+    accentColor: '#22c55e',
+    description:
+      'Offline-first planner for Indian Railways passengers when direct trains are unavailable or waitlisted. Searches 8,990 stations, 5,208 trains and 417,080 scheduled stops, rates transfer buffers, and saves journeys offline — in English and Hindi. Planning utility only; it does not book tickets or show live running status.',
+    highlights: [
+      'Rule-based Tight/OK/Comfortable buffer ratings with late-night transfer warnings',
+      'Offline SQLite fallback and bookmarks, bilingual English/Hindi UI, Android APK',
+    ],
+    tech: ['React Native', 'Expo 58', 'TypeScript', 'Node.js', 'MongoDB Atlas', 'SQLite', 'Zustand', 'Jest'],
+    github: 'https://github.com/Amrit-raj50/Bharat_Yatra',
+  },
+  {
+    id: 'fieldops',
+    title: 'fieldOps',
+    subtitle: 'Real-Time Field Operations & GPS Tracking App',
+    category: 'react-native',
+    categoryLabel: 'React Native',
+    badge: 'React Native · Expo',
+    accentColor: '#a855f7',
+    description:
+      'Role-based mobile platform for Admins, Field Employees, and Clients built with Expo & TypeScript. Supports live GPS location broadcasting on interactive maps, task claiming, photo evidence uploads, and client complaint tracking.',
+    highlights: [
+      'Three distinct mobile roles with Expo Router & Bottom Tabs',
+      'Live GPS coordinates + React Native Maps & image evidence',
+    ],
+    tech: ['React Native', 'Expo 54', 'TypeScript', 'Expo Router', 'Maps & Location', 'Express 5', 'MongoDB'],
+    github: 'https://github.com/Amrit-raj50/fieldOps',
+  },
+  {
+    id: 'tozo',
+    title: 'Tozo',
+    subtitle: "AI GitHub Repository Analyzer & Contributor's Companion",
+    category: 'react',
+    categoryLabel: 'React & Full-Stack',
+    badge: 'AI + FastAPI',
+    accentColor: '#06b6d4',
+    description:
+      'Full-stack repository intelligence platform powered by a 12-stage FastAPI MVC pipeline combining AST parsing, Ruff, Radon complexity scoring, Codespell, and concurrent LLM reasoning to onboard open-source contributors faster.',
+    highlights: [
+      '12-stage AST, static analysis (Ruff/Radon) & AI reasoning pipeline',
+      'GitHub OAuth via Vercel serverless + interactive health dashboard',
+    ],
+    tech: ['React', 'Tailwind CSS', 'Python', 'FastAPI', 'GitPython', 'OpenAI/Groq', 'SQLite'],
+    github: 'https://github.com/Amrit-raj50/Tozo',
+    live: 'https://tozo.vercel.app/',
+  },
   {
     id: 'leetcompiler',
     title: 'leetCompiler',
@@ -226,84 +291,11 @@ export const PROJECTS: ProjectItem[] = [
     live: 'https://leet-compiler.vercel.app/',
   },
   {
-    id: 'tozo',
-    title: 'Tozo',
-    subtitle: "AI GitHub Repository Analyzer & Contributor's Companion",
-    category: 'react',
-    categoryLabel: 'React & Full-Stack',
-    badge: 'AI + FastAPI',
-    accentColor: '#7c3aed',
-    description:
-      'Full-stack repository intelligence platform powered by a 12-stage FastAPI MVC pipeline combining AST parsing, Ruff, Radon complexity scoring, Codespell, and concurrent LLM reasoning to onboard open-source contributors faster.',
-    highlights: [
-      '12-stage AST, static analysis (Ruff/Radon) & AI reasoning pipeline',
-      'GitHub OAuth via Vercel serverless + interactive health dashboard',
-    ],
-    tech: ['React', 'Tailwind CSS', 'Python', 'FastAPI', 'GitPython', 'OpenAI/Groq', 'SQLite'],
-    github: 'https://github.com/Amrit-raj50/Tozo',
-    live: 'https://tozo.vercel.app/',
-  },
-  {
-    id: 'pincode',
-    title: 'India Post PIN Explorer',
-    subtitle: '155,000+ Pincode Search & Export Platform',
-    category: 'react',
-    categoryLabel: 'React & Full-Stack',
-    badge: 'MERN Stack',
-    accentColor: '#38bdf8',
-    description:
-      'High-speed full-stack directory for searching, filtering, and exporting 155,000+ India Post PIN codes with cascading State → District → Taluk selectors, instant 6-digit lookup, debounced global search, and CSV downloads.',
-    highlights: [
-      'Cascading State/District/Taluk APIs & debounced global search',
-      'One-click CSV export backed by Express 5 + MongoDB indexing',
-    ],
-    tech: ['React 19', 'Vite', 'Node.js', 'Express 5', 'MongoDB', 'Mongoose'],
-    github: 'https://github.com/Amrit-raj50/pincode',
-    live: 'https://pincode-india7.netlify.app/',
-  },
-  {
-    id: 'rent-my-outfit',
-    title: 'Rent My Outfit',
-    subtitle: 'Collaborative Outfit Rental Marketplace UI',
-    category: 'react',
-    categoryLabel: 'React & Full-Stack',
-    badge: 'React SPA',
-    accentColor: '#ec4899',
-    description:
-      'Collaborative React 19 + React Router web storefront for browsing and renting curated outfits, featuring responsive category views, multi-page navigation, and clean component architecture.',
-    highlights: [
-      'Authored initial prototype & collaborative iteration on React 19',
-      'Responsive routing and catalog flows with React Router v7',
-    ],
-    tech: ['React 19', 'React Router', 'Vite', 'Lucide Icons', 'CSS3'],
-    github: 'https://github.com/Amrit-raj50/rent-my-outfit',
-    live: 'https://rent-my-outfit.netlify.app/',
-  },
-
-  // ── React Native & Mobile ────────────────────────────────────────────────
-  {
-    id: 'fieldops',
-    title: 'fieldOps',
-    subtitle: 'Real-Time Field Operations & GPS Tracking App',
-    category: 'react-native',
-    categoryLabel: 'React Native',
-    badge: 'React Native · Expo',
-    accentColor: '#a855f7',
-    description:
-      'Role-based mobile platform for Admins, Field Employees, and Clients built with Expo & TypeScript. Supports live GPS location broadcasting on interactive maps, task claiming, photo evidence uploads, and client complaint tracking.',
-    highlights: [
-      'Three distinct mobile roles with Expo Router & Bottom Tabs',
-      'Live GPS coordinates + React Native Maps & image evidence',
-    ],
-    tech: ['React Native', 'Expo 54', 'TypeScript', 'Expo Router', 'Maps & Location', 'Express 5', 'MongoDB'],
-    github: 'https://github.com/Amrit-raj50/fieldOps',
-  },
-  {
-    id: 'samadhan-setu-app',
+    id: 'samadhan-setu-mobile',
     title: 'Samadhan Setu Mobile',
     subtitle: 'Voice-First Multilingual Civic Reporting App',
-    category: 'react-native',
-    categoryLabel: 'React Native',
+    category: 'hackathon',
+    categoryLabel: 'Hackathon',
     badge: 'Internal-SIH Winner',
     accentColor: '#10b981',
     description:
@@ -315,67 +307,23 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React Native', 'Expo 57', 'TypeScript', 'NativeWind', 'i18next', 'Expo Audio/Speech', 'Location'],
     github: 'https://github.com/Amrit-raj50/Samadhan_Setu_App',
   },
-
-  // ── Experimental ─────────────────────────────────────────────────────────
   {
-    id: 'serverlog-analyzer',
-    title: 'serverLog_Analyzer',
-    subtitle: 'Fault-Tolerant Log Parser & Analytics Dashboard',
-    category: 'experimental',
-    categoryLabel: 'Experimental',
-    badge: 'Systems Experiment',
-    accentColor: '#f59e0b',
+    id: 'india-post-pin-explorer',
+    title: 'India Post PIN Explorer',
+    subtitle: '155,000+ Pincode Search & Export Platform',
+    category: 'react',
+    categoryLabel: 'React & Full-Stack',
+    badge: 'MERN Stack',
+    accentColor: '#f97316',
     description:
-      'Experimental log-intelligence dashboard built to handle real-world messy server logs—parsing mixed JSON lines, malformed records, missing fields, and inconsistent timestamp/latency units, paired with a Python synthetic log generator.',
+      'High-speed full-stack directory for searching, filtering, and exporting 155,000+ India Post PIN codes with cascading State, District and Taluk selectors, instant 6-digit lookup, debounced global search, and CSV downloads.',
     highlights: [
-      'Resilient parser for malformed lines & heterogeneous latency units',
-      'Python synthetic log generator + glassmorphic React analytics UI',
+      'Cascading State/District/Taluk APIs & debounced global search',
+      'One-click CSV export backed by Express 5 + MongoDB indexing',
     ],
-    tech: ['React 19', 'Vite', 'Python', 'Log Parsing', 'Data Visualization'],
-    github: 'https://github.com/Amrit-raj50/serverLog_Analyzer',
-    live: 'https://server-log-analyzer.vercel.app',
-  },
-
-  // ── Hackathons ───────────────────────────────────────────────────────────
-  {
-    id: 'sanjeevani',
-    title: 'Sanjeevani',
-    subtitle: 'AI-Powered Emergency Healthcare Ecosystem',
-    category: 'hackathon',
-    categoryLabel: 'Hackathon',
-    badge: 'WCE Hackathon 2026 Finalist',
-    accentColor: '#3b82f6',
-    description:
-      'Emergency response ecosystem built by Team 4-Bits across SU Hackathon 2026 and WCE National Level Hackathon 2026 (Finalist). Combines ER facial biometrics, live SOS GPS tracking, Gemini 2.5 Flash predictive triage, geo-fenced blood donor alerts, and Android Capacitor packaging.',
-    highlights: [
-      'WCE National Hackathon 2026 Finalist (Mar 20–21, 2026)',
-      'face-api.js biometrics + Gemini triage + Supabase Realtime + Android APK',
-    ],
-    tech: ['React', 'TypeScript', 'Tailwind', 'shadcn/ui', 'Supabase', 'Gemini AI', 'face-api.js', 'Capacitor'],
-    github: 'https://github.com/Amrit-raj50/WCEHackathon2026_4-Bits',
-    live: 'https://sanjeevani-ochre.vercel.app/',
-    secondaryRepo: {
-      label: 'SU Hackathon Base',
-      url: 'https://github.com/Amrit-raj50/Sanjeevani_Su_Startup',
-    },
-  },
-  {
-    id: 'report-maro',
-    title: 'Report_Maro (Samadhan Setu)',
-    subtitle: 'SIH 2026 Societal Innovation Civic Portal',
-    category: 'hackathon',
-    categoryLabel: 'Hackathon',
-    badge: 'SIH 2026 Monorepo',
-    accentColor: '#ef4444',
-    description:
-      'End-to-end civic-issue resolution monorepo (web portal + React Native app + Node/BullMQ backend) for Jharkhand: citizens submit issues via web or regional voice, AI triages severity, admins route via 3-level LGD university hierarchy, and industries sponsor fixes.',
-    highlights: [
-      'pnpm monorepo uniting React web, Expo mobile & Express/Prisma/Redis API',
-      'NVIDIA NIM/OpenAI triage worker, Socket.io live updates & Bhashini ASR/TTS',
-    ],
-    tech: ['React', 'TypeScript', 'Zustand', 'Express 5', 'Prisma', 'MongoDB', 'BullMQ', 'Socket.io'],
-    github: 'https://github.com/Amrit-raj50/Report_Maro',
-    live: 'https://amrit-raj-50.github.io/PS/',
+    tech: ['React 19', 'Vite', 'Node.js', 'Express 5', 'MongoDB', 'Mongoose'],
+    github: 'https://github.com/Amrit-raj50/pincode',
+    live: 'https://pincode-india7.netlify.app/',
   },
 ];
 
@@ -536,7 +484,7 @@ export const HACKATHON_CERTIFICATES: HackathonCertificate[] = [
     issuer: 'Walchand College of Engineering, Sangli',
     date: '20th–21st March 2026',
     position: 'Finalist',
-    repoUrl: 'https://github.com/Amrit-raj50/WCEHackathon2026_4-Bits',
+    repoUrl: 'https://github.com/Amrit-raj50/Sanjeevani_Su_Startup',
     repoLabel: 'View Repo',
     color: '#3b82f6',
     badge: '🏆',
@@ -568,9 +516,9 @@ export const HACKATHON_CERTIFICATES: HackathonCertificate[] = [
   },
   {
     id: 'hc-ieee',
-    title: 'Electrosphere 2024',
+    title: 'Electrosphere 2026',
     issuer: 'IEEE Student Branch',
-    date: 'November 2024',
+    date: '27th–28th January 2026',
     position: 'Participation',
     color: '#a855f7',
     badge: '⚙️',
