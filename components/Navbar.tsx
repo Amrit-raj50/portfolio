@@ -24,7 +24,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-50 border-b transition-colors duration-200 ${
-        scrolled ? 'border-[#30363d] bg-[#0d1117]/95' : 'border-transparent bg-[#0d1117]/80'
+        scrolled ? 'border-[#30363d] bg-[#0d1117]/95 backdrop-blur-md' : 'border-transparent bg-[#0d1117] backdrop-blur-md'
       }`}
     >
       <nav
