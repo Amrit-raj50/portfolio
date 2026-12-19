@@ -88,7 +88,7 @@ export default function ProjectsSection({
         </div>
         )}
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid items-start gap-5 md:grid-cols-2">
           {visible.map((project, index) => (
             <article
               key={project.id}

@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "raw.githubusercontent.com" },
+      { protocol: "https", hostname: "s0.wp.com" },
+      { protocol: "https", hostname: "opengraph.githubassets.com" },
     ],
   },
   experimental: {

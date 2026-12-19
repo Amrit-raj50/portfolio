@@ -220,6 +220,8 @@ export const PROJECTS: ProjectItem[] = [
     problem: 'Local hardware store had no online catalog; customers could not browse stock or enquire remotely.',
     role: 'Solo — design, Next.js storefront, admin dashboard, auth and deployment.',
     outcome: 'Live storefront with WhatsApp/Call enquiry and owner-managed inventory.',
+    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fshree-ram-hardware.vercel.app?w=1200',
+    imageAlt: 'Shree Ram Hardware live storefront homepage screenshot',
     highlights: [
       'JWT session auth with rate-limited login, Zod validation and security headers',
       'Dynamic sitemap/robots, SEO metadata and noindex protection on admin routes',
@@ -263,6 +265,8 @@ export const PROJECTS: ProjectItem[] = [
     problem: 'Field teams were coordinated over calls, with no live location or proof of completed work.',
     role: 'Team build — React Native app and role-based flows for admins, employees and clients.',
     outcome: 'Live GPS tracking, task claiming and photo evidence in one mobile platform.',
+    image: 'https://opengraph.githubassets.com/1/Amrit-raj50/fieldOps',
+    imageAlt: 'fieldOps GitHub repository preview card',
     highlights: [
       'Three distinct mobile roles with Expo Router & Bottom Tabs',
       'Live GPS coordinates + React Native Maps & image evidence',
@@ -283,6 +287,8 @@ export const PROJECTS: ProjectItem[] = [
     problem: 'New contributors waste hours understanding an unfamiliar repository before their first PR.',
     role: 'Solo — FastAPI analysis pipeline and React dashboard.',
     outcome: '12-stage AST/static-analysis + AI repo report, with a live demo.',
+    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Ftozo.vercel.app%2F?w=1200',
+    imageAlt: 'Tozo AI GitHub repository analyzer live homepage screenshot',
     highlights: [
       '12-stage AST, static analysis (Ruff/Radon) & AI reasoning pipeline',
       'GitHub OAuth via Vercel serverless + interactive health dashboard',
@@ -304,6 +310,8 @@ export const PROJECTS: ProjectItem[] = [
     problem: 'DSA practice means switching tools to run code, track streaks and manage revisions.',
     role: 'Solo — editor, code execution, auth and persistence.',
     outcome: 'Multi-language runner with JWT/MongoDB streaks and revision queues, live.',
+    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fleet-compiler.vercel.app%2F?w=1200',
+    imageAlt: 'leetCompiler online code editor live homepage screenshot',
     highlights: [
       'Monaco Editor + multi-language execution with stdin',
       'Standalone runner + Integrated JWT/MongoDB Atlas streak mode',
@@ -325,6 +333,8 @@ export const PROJECTS: ProjectItem[] = [
     problem: 'Civic complaints are hard to file for low-literacy and regional-language users.',
     role: 'Team hackathon build — React Native app flows.',
     outcome: 'Voice-first multilingual civic reporting app; Internal-SIH winner.',
+    image: 'https://opengraph.githubassets.com/1/Amrit-raj50/Samadhan_Setu_App',
+    imageAlt: 'Samadhan Setu Mobile GitHub repository preview card',
     highlights: [
       'Bhashini voice guide + screen-level audio & i18next localization',
       'Expo 57, NativeWind, SecureStore & geotagged media capture',
@@ -345,6 +355,8 @@ export const PROJECTS: ProjectItem[] = [
     problem: 'Searching 155,000+ PIN codes across scattered sources is slow and painful.',
     role: 'Solo — MERN search and export platform.',
     outcome: 'Cascading State/District/Taluk search with CSV export, live demo.',
+    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fpincode-india7.netlify.app%2F?w=1200',
+    imageAlt: 'India Post PIN Explorer live search homepage screenshot',
     highlights: [
       'Cascading State/District/Taluk APIs & debounced global search',
       'One-click CSV export backed by Express 5 + MongoDB indexing',
